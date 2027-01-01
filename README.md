@@ -10,6 +10,14 @@ Control your active Antigravity chats directly from Telegram — with a **mobile
 
 ## English
 
+> [!TIP]
+> **Recommended: Use the «Панель» (Panel) Mini App button!**
+> For the best experience, tap the blue **«Панель»** button next to the message input in Telegram instead of plain chat messages:
+>
+> ![Panel button](docs/panel-button.png)
+>
+> It opens the full mobile Gemini/Antigravity interface with live thinking/commands trace, chat drawer with pinned chats, syntax highlighting, clickable file viewer, photo previews, message queue, and silent actions (no notification spam in chat).
+
 ### Features
 - **Single-chat CDP sync** — injects messages directly into the open Antigravity window without spawning spam chats.
 - **Zero dependencies** — uses only built-in Node.js modules (`fetch`, `WebSocket`, `http`, `crypto`).
@@ -31,7 +39,16 @@ Control your active Antigravity chats directly from Telegram — with a **mobile
 - **Node.js 22+** (built-in `WebSocket` and `fetch`).
 - *(Optional, for Mini App)* **cloudflared** (`winget install Cloudflare.cloudflared`) — provides a free HTTPS tunnel required by Telegram WebApps.
 
-### Quick Start
+### Quick Start (GUI Launcher — Recommended)
+1. Download **`AntigravityBridge.exe`** from the [Releases](../../releases/latest) page.
+2. **Create a Telegram bot:** message [@BotFather](https://t.me/BotFather) → `/newbot` → copy the **Bot Token**.
+3. Run **`AntigravityBridge.exe`**:
+   - Paste your **Bot Token** (click **Show** to verify).
+   - Leave **Chat ID** empty to auto-detect on your first `/start` message (or paste your numeric ID).
+   - Click **Launch Antigravity (CDP)**, then **Start Bridge**.
+   - *(Includes built-in `RU / EN` toggle and live logs!)*
+
+### Quick Start (Source / `start.bat`)
 1. **Create a Telegram bot:** message [@BotFather](https://t.me/BotFather) → `/newbot` → copy the **Bot Token**.
 2. **Run `start.bat`** (double-click it).
    - On first run, paste your **Bot Token**.
@@ -60,6 +77,14 @@ Never commit `config.json`, `state-cdp.json`, or `uploads/` to GitHub — they a
 
 ## Русский
 
+> [!TIP]
+> **Рекомендуется использовать кнопку «Панель» (Mini App)!**
+> Для максимального удобства открывайте бота через синюю кнопку **«Панель»** рядом с полем ввода в Telegram вместо обычной переписки:
+>
+> ![Кнопка Панель](docs/panel-button.png)
+>
+> Она открывает полноценный мобильный интерфейс в стиле Gemini/Antigravity: живые размышления и команды, список чатов с закрепами, подсветка кода, встроенный просмотрщик файлов, фото, очередь сообщений и тихие действия без спама в чат.
+
 ### Возможности
 - **Синхронизация в одном чате через CDP** — сообщения уходят прямо в открытое окно Antigravity, без создания лишних чатов.
 - **0 зависимостей** — работает на чистом Node.js (`fetch`, `WebSocket`, `http`, `crypto`).
@@ -81,7 +106,16 @@ Never commit `config.json`, `state-cdp.json`, or `uploads/` to GitHub — they a
 - **Node.js 22+** (для встроенных `WebSocket` и `fetch`).
 - *(Опционально, для Mini App)* **cloudflared** (`winget install Cloudflare.cloudflared`) — автоматически поднимает бесплатный HTTPS-туннель для Telegram WebApp.
 
-### Быстрый старт
+### Быстрый старт (через `.exe` — рекомендуемый)
+1. Скачайте **`AntigravityBridge.exe`** со страницы [Releases](../../releases/latest).
+2. **Создайте бота:** напишите [@BotFather](https://t.me/BotFather) → `/newbot` → скопируйте **токен**.
+3. Запустите **`AntigravityBridge.exe`**:
+   - Вставьте **Bot Token** (можно нажать **Показать** для проверки).
+   - Поле **Chat ID** можно оставить пустым — бот сам привяжется к первому `/start` в ЛС (или впишите свой ID).
+   - Нажмите **Запустить Antigravity (CDP)**, затем **Запустить мост**.
+   - *(В окне есть переключатель `EN / RU` и живые логи!)*
+
+### Быстрый старт (из исходников / `start.bat`)
 1. **Создайте бота:** напишите [@BotFather](https://t.me/BotFather) → `/newbot` → скопируйте **токен**.
 2. **Запустите `start.bat`** (двойным кликом).
    - При первом запуске вставьте **Bot Token**.
