@@ -191,4 +191,4 @@ Telegram требует валидный **HTTPS**-адрес для Mini App. �
 Не публикуйте `config.json`, `state-cdp.json` и папку `uploads/` на GitHub — они уже добавлены в `.gitignore`.
 
 ### License
-MIT
+GPL-3.0
