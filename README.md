@@ -12,11 +12,7 @@ Control your active Antigravity chats directly from Telegram — with a **mobile
 
 > [!TIP]
 > **Recommended: Use the «Панель» (Panel) Mini App button!**
-> For the best experience, tap the blue **«Панель»** button next to the message input in Telegram instead of plain chat messages:
->
-> ![Panel button](docs/panel-button.png)
->
-> It opens the full mobile Gemini/Antigravity interface with live thinking/commands trace, chat drawer with pinned chats, syntax highlighting, clickable file viewer, photo previews, message queue, and silent actions (no notification spam in chat).
+> For the best experience, open the bot via the blue **«Панель»** button next to the message input in Telegram instead of plain chat messages. It gives you the full mobile Gemini/Antigravity UI: live thinking/commands trace, chat drawer with pinned chats, syntax highlighting, clickable file viewer, photo previews, message queue, and silent actions (no notification spam in chat).
 
 ### Features
 - **Single-chat CDP sync** — injects messages directly into the open Antigravity window without spawning spam chats.
@@ -56,6 +52,35 @@ Control your active Antigravity chats directly from Telegram — with a **mobile
    - *Alternatively*, copy `config.example.json` to `config.json` and fill it in manually.
 3. Open your bot in Telegram, press **Start**, and tap the **«Панель»** button next to the message input to open the Mini App.
 
+### How to Connect the «Панель» (Mini App)
+Telegram requires a valid **HTTPS** URL for Mini Apps. The bridge uses **`cloudflared`** to automatically create a free temporary HTTPS tunnel to your local PC — no domain, VPS, or router port forwarding needed.
+
+1. **Install `cloudflared`** (one-time setup):
+   ```powershell
+   winget install Cloudflare.cloudflared
+   ```
+   *(Or download the Windows `.exe` from [Cloudflare releases](https://github.com/cloudflare/cloudflared/releases/latest) and place it in `C:\Program Files (x86)\cloudflared\cloudflared.exe`.)*
+2. **Verify the path** *(optional)*:
+   - The bridge auto-detects `cloudflared.exe` in `PATH` and standard `Program Files` folders.
+   - If you put it elsewhere, pick it in **`AntigravityBridge.exe`** or set `"cloudflaredPath"` in `config.json`.
+3. **Start Antigravity & the bridge**:
+   - Launch Antigravity with CDP (`--remote-debugging-port=9222`) using **Launch Antigravity (CDP)** in `AntigravityBridge.exe` or via `start.bat`.
+   - Start the bridge and wait 3–5 seconds until you see this line in the logs:
+     ```
+     Mini App HTTPS URL: https://xxxx-xxxx.trycloudflare.com
+     ```
+   - The bridge automatically registers the blue **«Панель»** button in your private DM with the bot.
+4. **Open the Panel in Telegram**:
+   - Open your bot in Telegram and send `/start` (required once so the bridge knows your `Chat ID` if you left it blank).
+   - Tap the blue **«Панель»** button on the left side of the message input bar.
+   - *If the button didn't show up right away:* close and reopen the chat with the bot (or restart the Telegram app).
+
+**Troubleshooting**
+- *`cloudflared not found; Mini App button disabled`* → Install `cloudflared` (step 1) and restart the bridge.
+- *Panel opens, but shows `офлайн` / offline* → Make sure Antigravity was restarted with `--remote-debugging-port=9222` (close any old Antigravity window first).
+- *Panel stopped opening after restart* → Each quick tunnel gets a new URL when the bridge restarts; wait a few seconds for the new `Mini App HTTPS URL` log and reopen **«Панель»**.
+- *Tunnel URL fails to load on your network* → Check that Windows Firewall / antivirus / VPN allows `cloudflared.exe` outbound HTTPS connections.
+
 ### Bot Commands
 | Command | Description |
 | :--- | :--- |
@@ -79,11 +104,7 @@ Never commit `config.json`, `state-cdp.json`, or `uploads/` to GitHub — they a
 
 > [!TIP]
 > **Рекомендуется использовать кнопку «Панель» (Mini App)!**
-> Для максимального удобства открывайте бота через синюю кнопку **«Панель»** рядом с полем ввода в Telegram вместо обычной переписки:
->
-> ![Кнопка Панель](docs/panel-button.png)
->
-> Она открывает полноценный мобильный интерфейс в стиле Gemini/Antigravity: живые размышления и команды, список чатов с закрепами, подсветка кода, встроенный просмотрщик файлов, фото, очередь сообщений и тихие действия без спама в чат.
+> Для максимального удобства открывайте бота через синюю кнопку **«Панель»** рядом с полем ввода в Telegram вместо обычной переписки. Она открывает полноценный мобильный интерфейс в стиле Gemini/Antigravity: живые размышления и команды, список чатов с закрепами, подсветка кода, встроенный просмотрщик файлов, фото, очередь сообщений и тихие действия без спама в чат.
 
 ### Возможности
 - **Синхронизация в одном чате через CDP** — сообщения уходят прямо в открытое окно Antigravity, без создания лишних чатов.
@@ -122,6 +143,35 @@ Never commit `config.json`, `state-cdp.json`, or `uploads/` to GitHub — they a
    - **Chat ID** можно ввести вручную **или просто нажать Enter, чтобы пропустить** — бот сам привяжется к первому аккаунту, который напишет ему `/start` в ЛС!
    - *Либо* скопируйте `config.example.json` → `config.json` и заполните вручную.
 3. Откройте своего бота в Telegram, нажмите **Запустить** (`/start`) и нажмите кнопку **«Панель»** возле поля ввода.
+
+### Как подключить «Панель» (Mini App)
+Telegram требует валидный **HTTPS**-адрес для Mini App. Мост сам поднимает бесплатный временный туннель через **`cloudflared`** — домен, VPS и проброс портов на роутере не нужны.
+
+1. **Установите `cloudflared`** (один раз):
+   ```powershell
+   winget install Cloudflare.cloudflared
+   ```
+   *(Либо скачайте `.exe` для Windows со страницы [релизов Cloudflare](https://github.com/cloudflare/cloudflared/releases/latest) и положите в `C:\Program Files (x86)\cloudflared\cloudflared.exe`.)*
+2. **Проверьте путь** *(необязательно)*:
+   - Мост автоматически находит `cloudflared.exe` в `PATH` и стандартных папках `Program Files`.
+   - Если вы положили его в другое место — укажите путь в **`AntigravityBridge.exe`** или в параметре `"cloudflaredPath"` в `config.json`.
+3. **Запустите Antigravity и мост**:
+   - Запустите Antigravity с CDP (`--remote-debugging-port=9222`) кнопкой **«Запустить Antigravity (CDP)»** в `AntigravityBridge.exe` или через `start.bat`.
+   - Запустите мост и подождите 3–5 секунд, пока в логах появится строка:
+     ```
+     Mini App HTTPS URL: https://xxxx-xxxx.trycloudflare.com
+     ```
+   - После этого мост сам пропишет синюю кнопку **«Панель»** в вашем личном чате с ботом.
+4. **Откройте панель в Telegram**:
+   - Откройте бота в Telegram и нажмите `/start` (если `Chat ID` был пустым, бот сначала должен к вам привязаться).
+   - Нажмите синюю кнопку **«Панель»** слева от поля ввода сообщения.
+   - *Если кнопка не появилась сразу:* закройте и заново откройте чат с ботом (или перезапустите Telegram).
+
+**Если не работает**
+- *`cloudflared not found; Mini App button disabled`* → установите `cloudflared` (шаг 1) и перезапустите мост.
+- *Панель открывается, но пишет `офлайн`* → перезапустите Antigravity с флагом `--remote-debugging-port=9222` (сначала полностью закройте старое окно).
+- *После перезапуска ПК/моста панель не открывается* → при каждом запуске туннель получает новый адрес; подождите несколько секунд до новой строки `Mini App HTTPS URL` в логах и откройте **«Панель»** заново.
+- *Туннель не грузится* → проверьте, не блокирует ли `cloudflared.exe` антивирус, брандмауэр Windows или VPN.
 
 ### Команды бота
 | Команда | Описание |
