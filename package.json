@@ -1,0 +1,13 @@
+{
+  "name": "antigravity-tg-bridge",
+  "version": "1.0.0",
+  "description": "Zero-dependency Telegram Bot & Mini App bridge for Google Antigravity via CDP",
+  "main": "bot-cdp.js",
+  "scripts": {
+    "start": "node bot-cdp.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
