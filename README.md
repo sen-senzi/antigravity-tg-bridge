@@ -8,6 +8,23 @@ Control your active Antigravity chats directly from Telegram — with a **mobile
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/panel-chat.png" alt="Mini App Chat & Actions" width="260"/><br/><sub><b>Chat & AI Actions</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/panel-drawer.png" alt="Pinned Chats Drawer" width="260"/><br/><sub><b>Pinned Chats & Search</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/panel-models.png" alt="Models & Quotas Sheet" width="260"/><br/><sub><b>Model Picker & Quotas</b></sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/launcher-en.png" alt="AntigravityBridge.exe GUI Launcher (EN)" width="48%"/>
+  <img src="docs/screenshots/launcher-ru.png" alt="AntigravityBridge.exe GUI Launcher (RU)" width="48%"/>
+</p>
+
+---
+
 ## English
 
 > [!TIP]
