@@ -18,11 +18,6 @@ Control your active Antigravity chats directly from Telegram — with a **mobile
   </tr>
 </table>
 
-<p align="center">
-  <img src="docs/screenshots/launcher-en.png" alt="AntigravityBridge.exe GUI Launcher (EN)" width="48%"/>
-  <img src="docs/screenshots/launcher-ru.png" alt="AntigravityBridge.exe GUI Launcher (RU)" width="48%"/>
-</p>
-
 ---
 
 ## English
